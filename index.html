@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Frontend Mentor | Weather app</title>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="logo" href="./" aria-label="Weather Now home">
+        <img src="./assets/images/logo.svg" alt="Weather Now" width="197" height="40">
+      </a>
+
+      <div class="dropdown units">
+        <button class="btn btn--units" id="unitsBtn" type="button"
+                aria-expanded="false" aria-controls="unitsMenu">
+          <img src="./assets/images/icon-units.svg" alt="" width="16" height="16">
+          <span>Units</span>
+          <img class="chevron" src="./assets/images/icon-dropdown.svg" alt="" width="13" height="8">
+        </button>
+
+        <div class="menu menu--units" id="unitsMenu" hidden>
+          <button class="menu__item" id="unitsSwitch" type="button">Switch to Imperial</button>
+
+          <div class="menu__group" role="group" aria-labelledby="tempLabel">
+            <p class="menu__label" id="tempLabel">Temperature</p>
+            <button class="menu__item" type="button" data-unit="temp" data-value="c" aria-pressed="true">
+              <span>Celsius (°C)</span>
+              <img src="./assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+            </button>
+            <button class="menu__item" type="button" data-unit="temp" data-value="f" aria-pressed="false">
+              <span>Fahrenheit (°F)</span>
+              <img src="./assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+            </button>
+          </div>
+
+          <div class="menu__group" role="group" aria-labelledby="windLabel">
+            <p class="menu__label" id="windLabel">Wind Speed</p>
+            <button class="menu__item" type="button" data-unit="wind" data-value="kmh" aria-pressed="true">
+              <span>km/h</span>
+              <img src="./assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+            </button>
+            <button class="menu__item" type="button" data-unit="wind" data-value="mph" aria-pressed="false">
+              <span>mph</span>
+              <img src="./assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+            </button>
+          </div>
+
+          <div class="menu__group" role="group" aria-labelledby="precipLabel">
+            <p class="menu__label" id="precipLabel">Precipitation</p>
+            <button class="menu__item" type="button" data-unit="precip" data-value="mm" aria-pressed="true">
+              <span>Millimeters (mm)</span>
+              <img src="./assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+            </button>
+            <button class="menu__item" type="button" data-unit="precip" data-value="in" aria-pressed="false">
+              <span>Inches (in)</span>
+              <img src="./assets/images/icon-checkmark.svg" alt="" width="14" height="11">
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="state" id="errorState" hidden>
+        <img src="./assets/images/icon-error.svg" alt="" width="18" height="18">
+        <h1 class="state__title">Something went wrong</h1>
+        <p class="state__text">We couldn’t connect to the server (API error). Please try again in a few moments.</p>
+        <button class="btn btn--retry" id="retryBtn" type="button">
+          <img src="./assets/images/icon-retry.svg" alt="" width="16" height="17">
+          <span>Retry</span>
+        </button>
+      </section>
+
+      <div id="searchArea">
+        <h1 class="title">How’s the sky looking today?</h1>
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+          <div class="search__field">
+            <img class="search__icon" src="./assets/images/icon-search.svg" alt="" width="21" height="21">
+            <input class="search__input" id="searchInput" type="text" name="q"
+                   placeholder="Search for a place…" aria-label="Search for a place"
+                   role="combobox" aria-expanded="false" aria-controls="suggestions"
+                   aria-autocomplete="list" autocomplete="off">
+            <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+          </div>
+          <button class="btn btn--search" type="submit">Search</button>
+        </form>
+      </div>
+      <p class="no-results" id="noResults" role="status" hidden>No search result found!</p>
+      <div class="weather" id="weather">
+        <div class="weather__main">
+          <section class="today" id="today" aria-label="Current weather">
+            <div class="today__loading" id="todayLoading" hidden>
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p>Loading…</p>
+            </div>
+            <div class="today__content" id="todayContent">
+              <div class="today__place">
+                <h2 class="today__city" id="city">—</h2>
+                <p class="today__date" id="date">—</p>
+              </div>
+              <div class="today__now">
+                <img class="today__icon" id="todayIcon" src="./assets/images/icon-sunny.webp" alt="" width="120" height="120">
+                <p class="today__temp" id="temp">—</p>
+              </div>
+            </div>
+          </section>
+          <section class="stats" aria-label="Weather details">
+            <article class="stat">
+              <h3 class="stat__label">Feels Like</h3>
+              <p class="stat__value" id="feels">—</p>
+            </article>
+            <article class="stat">
+              <h3 class="stat__label">Humidity</h3>
+              <p class="stat__value" id="humidity">—</p>
+            </article>
+            <article class="stat">
+              <h3 class="stat__label">Wind</h3>
+              <p class="stat__value" id="wind">—</p>
+            </article>
+            <article class="stat">
+              <h3 class="stat__label">Precipitation</h3>
+              <p class="stat__value" id="precip">—</p>
+            </article>
+          </section>
+          <section class="daily" aria-labelledby="dailyTitle">
+            <h2 class="section-title" id="dailyTitle">Daily forecast</h2>
+            <ul class="daily__list" id="dailyList"></ul>
+          </section>
+        </div>
+        <aside class="hourly" aria-labelledby="hourlyTitle">
+          <div class="hourly__inner">
+            <div class="hourly__head">
+              <h2 class="hourly__title" id="hourlyTitle">Hourly forecast</h2>
+              <div class="dropdown">
+                <button class="btn btn--day" id="dayBtn" type="button"
+                        aria-expanded="false" aria-controls="dayMenu">
+                  <span id="dayLabel">–</span>
+                  <img class="chevron" src="./assets/images/icon-dropdown.svg" alt="" width="13" height="8">
+                </button>
+                <div class="menu menu--days" id="dayMenu" hidden></div>
+              </div>
+            </div>
+            <ul class="hourly__list" id="hourlyList"></ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
